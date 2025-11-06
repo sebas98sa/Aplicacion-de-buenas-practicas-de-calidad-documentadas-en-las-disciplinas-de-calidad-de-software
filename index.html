@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidencia: GA11-220501098-AA1-EV02 - Calidad de Software</title>
+  <!-- Chosen Palette: SENA Institucional -->
+  <!-- Application Structure Plan: Se optó por una estructura de "landing page" (SPA) de una sola página con desplazamiento (scrolling). Una barra de navegación fija (sticky) permite al usuario saltar a las secciones clave requeridas por la evidencia (Inicio/Portada, Introducción, Instrumentos, Proceso Personal, Conclusiones). Esta estructura facilita la presentación de la evidencia de forma interactiva y organizada, cumpliendo con los requisitos de un documento formal (portada, intro, etc.) pero en un formato web moderno. El foco central es la sección "Instrumentos". -->
+  <!-- Visualization & Content Choices:
+      - Portada: Sección "hero" con HTML/Tailwind. Goal: Informar (Título, autor).
+      - Navegación: Sticky nav con JS para resaltado activo. Goal: Navegar. Interaction: Click (scroll) y Scroll (highlighting).
+      - Introducción: Bloque de texto. Goal: Informar (Contexto de la calidad).
+      - Instrumentos de Calidad: Sección principal con tarjetas (grid de Tailwind). Goal: Organizar/Informar (Presentar la evidencia). Se usan tablas y listas HTML para diseñar visualmente los instrumentos (checklist, plan de métricas).
+      - Proceso Personal (PSP): Bloque de texto. Goal: Informar (Cómo el PSP mejora la calidad).
+      - Conclusiones: Lista de puntos clave. Goal: Informar (Resumen).
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <!-- Carga de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Carga de Fuente (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sena-green: #39A900;
+      --sena-dark: #00304D;
+    }
+    html {
+      scroll-behavior: smooth; /* Desplazamiento suave */
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f4f6f8;
+    }
+    /* Clase para el enlace activo en la navegación */
+    .nav-link.active {
+      background-color: var(--sena-green);
+      color: white;
+      font-weight: 600;
+    }
+    /* Estilos para las tarjetas de instrumentos */
+    .instrument-card {
+      background-color: white;
+      border-radius: 0.75rem; /* rounded-xl */
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem; /* p-6 */
+      border-left: 4px solid var(--sena-green);
+      transition: all 0.3s ease;
+    }
+    .instrument-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    }
+    .instrument-card h3 {
+      color: var(--sena-dark);
+      font-weight: 700;
+      font-size: 1.25rem; /* text-xl */
+      margin-bottom: 1rem; /* mb-4 */
+    }
+    /* --- ESTILOS ANTIGUOS ELIMINADOS --- */
+    /* Ya no necesitamos 'table', 'th', 'td', 'li', 'li::before' */
+    /* Tailwind se encargará directamente en el HTML */
+
+    /* Contenedor principal */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    section {
+      padding-top: 5rem; /* Espacio para el nav fijo */
+      padding-bottom: 2rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+<!-- Barra de Navegación Fija -->
+<nav class="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+  <div class="main-container flex justify-between items-center h-16">
+    <div class="flex items-center space-x-2">
+      <span class="w-10 h-10 bg-[--sena-green] rounded-full flex items-center justify-center text-white font-bold text-sm">S</span>
+      <span class="font-bold text-lg text-[--sena-dark]">Evidencia de Calidad</span>
+    </div>
+    <div class="hidden md:flex space-x-1">
+      <a href="#inicio" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Inicio</a>
+      <a href="#introduccion" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Introducción</a>
+      <a href="#instrumentos" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Instrumentos</a>
+      <a href="#proceso" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Proceso Personal</a>
+      <a href="#conclusiones" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-200">Conclusiones</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido Principal -->
+<main class="main-container">
+
+  <!-- Sección 1: Portada (Inicio) -->
+  <section id="inicio" class="min-h-screen flex items-center justify-center text-center">
+    <div class="w-full">
+      <div class="bg-white p-8 rounded-lg shadow-xl">
+        <span class="text-sm font-semibold text-[--sena-green] tracking-widest uppercase">Evidencia de Desempeño</span>
+        <h1 class="text-3xl md:text-5xl font-bold text-[--sena-dark] mt-4 mb-2">GA11-220501098-AA1-EV02</h1>
+        <p class="text-xl md:text-2xl text-gray-600 mb-8">Aplicación de buenas prácticas de calidad documentadas</p>
+
+        <div class="text-left w-full max-w-md mx-auto space-y-2 text-gray-700">
+          <p><strong>Aprendiz:</strong> sebastian sanchez ortiz</p>
+          <p><strong>Instructor:</strong> julian loaiza</p>
+          <p><strong>Programa:</strong> Análisis y Desarrollo de Software (ADSO)</p>
+          <p><strong>Centro:</strong> Centro de Tecnología de la Manufactura Avanzada</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 2: Introducción -->
+  <section id="introduccion">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Introducción</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>Las buenas prácticas de calidad son un pilar fundamental en el desarrollo de software moderno. Representan una compilación de métodos, técnicas y procesos que han demostrado optimizar las actividades del ciclo de vida del software. Su correcta aplicación no solo incrementa la fiabilidad, mantenibilidad y eficiencia del producto final, sino que también mejora la productividad del equipo de desarrollo.</p>
+      <p>En el contexto del programa ADSO, la documentación técnica adecuada es esencial. Una documentación clara y bien estructurada facilita el acceso a la información, reduce la curva de aprendizaje para nuevos miembros del equipo y asegura que el conocimiento adquirido durante el proyecto perdure.</p>
+      <p>El objetivo de esta evidencia es diseñar los instrumentos de calidad de software que guiarán nuestro proyecto ("SistemaFacturacionPQRS1"), basándonos en los marcos de trabajo estándar y aplicando un proceso personal de desarrollo (PSP) para garantizar la calidad desde el inicio.</p>
+    </div>
+  </section>
+
+  <!-- Sección 3: Instrumentos de Calidad de Software -->
+  <section id="instrumentos">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Diseño de Instrumentos de Calidad</h2>
+    <p class="text-lg text-gray-700 mb-8">A continuación, se presentan los instrumentos diseñados para documentar y aplicar el proceso de calidad de software en el proyecto "SistemaFacturacionPQRS1".</param>
+
+      <!-- Grid de Instrumentos (REFACTORIZADO) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+      <!-- Instrumento 1: Checklist de Revisión de Código (Backend) -->
+      <div class="instrument-card">
+        <h3>📄 Instrumento 1: Checklist de Revisión de Código (Spring Boot)</h3>
+        <p class="text-sm text-gray-600 mb-6">Utilizado para asegurar que las nuevas contribuciones al backend cumplan con los estándares de calidad antes de integrarse.</p>
+
+        <div class="space-y-5">
+          <div class="flex items-start">
+            <input id="check-java-naming" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-java-naming" class="ml-3 text-sm font-medium text-gray-800">Convenciones de Nomenclatura (Java/Spring)</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-di" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-di" class="ml-3 text-sm font-medium text-gray-800">Inyección por Constructor (Evitar Autowired en campos)</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-layers" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-layers" class="ml-3 text-sm font-medium text-gray-800">Separación de Capas (Lógica en Servicios, no Controladores)</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-dto" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-dto" class="ml-3 text-sm font-medium text-gray-800">Uso de DTOs (Request/Response) en la capa de API</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-exceptions" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-exceptions" class="ml-3 text-sm font-medium text-gray-800">Manejo de Excepciones Personalizadas (ej. 404, 400)</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-security" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-security" class="ml-3 text-sm font-medium text-gray-800">Seguridad (Codificación de contraseñas, autorización)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instrumento 2: Plantilla de Métricas de Calidad -->
+      <div class="instrument-card">
+        <h3>📊 Instrumento 2: Plantilla de Métricas de Calidad (Backend)</h3>
+        <p class="text-sm text-gray-600 mb-6">Instrumento para medir la calidad del producto y del proceso, basado en herramientas como SonarQube o JaCoCo.</p>
+
+        <div class="overflow-x-auto rounded-lg border border-gray-200">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Métrica</th>
+              <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Descripción</th>
+              <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Herramienta / Objetivo</th>
+            </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+            <tr>
+              <td class="px-4 py-4 text-sm font-medium text-gray-900">Cobertura de Pruebas</td>
+              <td class="px-4 py-4 text-sm text-gray-700">Líneas de código cubiertas por pruebas unitarias.</td>
+              <td class="px-4 py-4 text-sm text-gray-700">JaCoCo (Objetivo: > 80%)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-4 text-sm font-medium text-gray-900">Complejidad Ciclomática</td>
+              <td class="px-4 py-4 text-sm text-gray-700">Complejidad de los métodos.</td>
+              <td class="px-4 py-4 text-sm text-gray-700">SonarQube (Objetivo: < 15)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-4 text-sm font-medium text-gray-900">Code Smells</td>
+              <td class="px-4 py-4 text-sm text-gray-700">Indicadores de problemas estructurales.</td>
+              <td class="px-4 py-4 text-sm text-gray-700">SonarQube (Objetivo: 0 Bugs)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-4 text-sm font-medium text-gray-900">Tasa de Defectos (DRE)</td>
+              <td class="px-4 py-4 text-sm text-gray-700">Eficiencia en detección de errores (QA vs Prod).</td>
+              <td class="px-4 py-4 text-sm text-gray-700">Manual (Jira/Trello)</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Instrumento 3: Checklist de Calidad (Frontend) -->
+      <div class="instrument-card">
+        <h3>🖥️ Instrumento 3: Checklist de Calidad (React)</h3>
+        <p class="text-sm text-gray-600 mb-6">Utilizado para la revisión de componentes y funcionalidades en la interfaz de usuario (React).</p>
+
+        <div class="space-y-5">
+          <div class="flex items-start">
+            <input id="check-responsive" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-responsive" class="ml-3 text-sm font-medium text-gray-800">Diseño Responsivo (Móvil, Tablet, Escritorio)</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-loading" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-loading" class="ml-3 text-sm font-medium text-gray-800">Estado de Carga (Spinner/Feedback) en llamadas API</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-errors" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-errors" class="ml-3 text-sm font-medium text-gray-800">Manejo de Errores (Mostrar mensajes de error de API)</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-validation" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-validation" class="ml-3 text-sm font-medium text-gray-800">Validación de Formularios (Campos requeridos, formatos)</label>
+          </div>
+
+          <div class="flex items-start">
+            <input id="check-jwt" type="checkbox" class="h-5 w-5 text-[--sena-green] border-gray-300 rounded focus:ring-[--sena-green] mt-0.5" checked disabled>
+            <label for="check-jwt" class="ml-3 text-sm font-medium text-gray-800">Manejo de Sesión (Envío de Token JWT y redirección 401/403)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instrumento 4: Formato de Plan de Pruebas (Funcional) -->
+      <div class="instrument-card">
+        <h3>🧪 Instrumento 4: Formato de Plan de Pruebas (Usuario)</h3>
+        <p class="text-sm text-gray-600 mb-6">Documento básico para definir los casos de prueba funcionales (Pruebas de Aceptación).</p>
+
+        <div class="overflow-x-auto rounded-lg border border-gray-200">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+            <tr>
+              <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">ID</th>
+              <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Módulo</th>
+              <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Pasos a Seguir</th>
+              <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Resultado Esperado</th>
+              <th scope="col" class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Estado</th>
+            </tr>
+            </thead>
+            <tbody class="bg-white divide-y divide-gray-200">
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-4 text-sm font-medium text-gray-900">CP-001</td>
+              <td class="px-4 py-4 text-sm text-gray-700">Autenticación</td>
+              <td class="px-4 py-4 text-sm text-gray-700">1. Ingresar email válido. 2. Ingresar contraseña incorrecta. 3. Clic en "Iniciar Sesión".</td>
+              <td class="px-4 py-4 text-sm text-gray-700">El sistema debe mostrar un mensaje de error "Credenciales inválidas".</td>
+              <td class="px-4 py-4 text-sm">
+                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                            Pendiente
+                                        </span>
+              </td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-4 text-sm font-medium text-gray-900">CP-002</td>
+              <td class="px-4 py-4 text-sm text-gray-700">Clientes</td>
+              <td class="px-4 py-4 text-sm text-gray-700">1. Ir a Clientes. 2. Clic en "Agregar". 3. Llenar formulario válido. 4. Guardar.</td>
+              <td class="px-4 py-4 text-sm text-gray-700">El cliente se crea y aparece en la lista. Redirige a la lista.</td>
+              <td class="px-4 py-4 text-sm">
+                                        <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">
+                                            OK
+                                        </span>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección 4: Proceso Personal de Desarrollo (PSP) -->
+  <section id="proceso">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Proceso Personal de Desarrollo (PSP)</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>Para mejorar la calidad individual del software desarrollado en el proyecto, se aplica una adaptación del Proceso Personal de Desarrollo (PSP). Este enfoque implica un seguimiento disciplinado de las prácticas personales para optimizar la productividad y reducir defectos.</p>
+      <p>Las prácticas aplicadas incluyen:</p>
+      <ul class="list-disc list-inside ml-4 space-y-2">
+        <li><strong>Estimación de Tareas:</strong> Antes de iniciar una funcionalidad (ej. "Crear módulo Clientes"), se estima el tiempo que tomará.</li>
+        <li><strong>Registro de Tiempos (Time Tracking):</strong> Se utiliza una herramienta (como Clockify, Trello o incluso una hoja de cálculo) para registrar el tiempo real dedicado a cada fase (diseño, codificación, pruebas).</li>
+        <li><strong>Registro de Defectos (Defect Log):</strong> Se documenta cada error encontrado durante la compilación o las pruebas, anotando dónde se originó y cuánto tiempo tomó corregirlo.</li>
+        <li><strong>Revisiones Personales:</strong> Se utiliza el "Instrumento 1 (Checklist de Revisión)" antes de subir el código al repositorio (git commit), revisando el propio código en busca de errores comunes.</li>
+      </ul>
+      <p>La aplicación de este proceso personal permite identificar patrones de error comunes, mejorar las futuras estimaciones y asegurar que la calidad sea una responsabilidad individual antes de pasar a la revisión del equipo.</p>
+    </div>
+  </section>
+
+  <!-- Sección 5: Conclusiones -->
+  <section id="conclusiones">
+    <h2 class="text-3xl font-bold text-[--sena-dark] mb-6 border-l-4 border-[--sena-green] pl-4">Conclusiones</h2>
+    <div class="bg-white p-6 rounded-lg shadow space-y-4 text-lg text-gray-700 leading-relaxed">
+      <p>El diseño de instrumentos de calidad de software es un paso indispensable para la profesionalización del desarrollo. Permite movernos de un desarrollo intuitivo a un proceso medible y gestionado.</p>
+      <ul class="list-disc list-inside ml-4 space-y-2">
+        <li>La implementación de **buenas prácticas** (como DTOs, Inyección por Constructor, manejo de errores) en el "SistemaFacturacionPQRS1" incrementa directamente la mantenibilidad y seguridad del backend.</li>
+        <li>Los **instrumentos de calidad** (checklists, plantillas de métricas) actúan como una guía y un contrato de calidad para el equipo, reduciendo la ambigüedad.</li>
+        <li>La aplicación de un **Proceso Personal de Desarrollo (PSP)**, aunque básico, fomenta la disciplina y la responsabilidad individual sobre la calidad del código entregado.</li>
+        <li>La **documentación** no es un paso posterior al desarrollo, sino una parte integral del mismo que asegura la sostenibilidad del proyecto.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="text-center p-6 mt-10 bg-gray-200 text-gray-600 text-sm">
+  <p>Evidencia GA11-220501098-AA1-EV02 · sebastian sanchez ortiz · ADSO</p>
+  <p>Servicio Nacional de Aprendizaje - SENA</p>
+</footer>
+
+<!-- Script de JavaScript para Navegación Activa -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    // Opciones para el IntersectionObserver
+    const observerOptions = {
+      root: null, // Observa en relación al viewport
+      rootMargin: '-100px 0px -50% 0px', // Ajusta el margen para activar cuando la sección está más centrada
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        // Obtener el enlace de navegación correspondiente
+        const id = entry.target.getAttribute('id');
+        const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+
+        if (entry.isIntersecting) {
+          // Si la sección está visible, quitar 'active' de todos
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+          });
+          // Y añadir 'active' al enlace actual
+          if (navLink) {
+            navLink.classList.add('active');
+          }
+        } else {
+          // Si la sección no está visible, solo quitar la clase
+          if (navLink) {
+            navLink.classList.remove('active');
+          }
+        }
+      });
+    }, observerOptions);
+
+    // Observar todas las secciones
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  });
+</script>
+
+</body>
+</html>
